@@ -7,7 +7,7 @@ import sh from "./Section.module.css";
 import styles from "./About.module.css";
 
 const FACTS = [
-  { value: "3+", label: "Years building" },
+  { value: "4", label: "Years building" },
   { value: "Solo", label: "End-to-end delivery" },
   { value: "Remote", label: "Worldwide availability" },
 ] as const;
@@ -19,8 +19,8 @@ export default function About() {
     <section id="about" className={`${sh.section} ${styles.section}`}>
       <div className={sh.inner}>
         <SectionHeadline
-          line1={["Built", "solo."]}
-          line2={["End", "to", "end."]}
+          line1={["About"]}
+          line2={["me."]}
         />
 
         <Reveal>
