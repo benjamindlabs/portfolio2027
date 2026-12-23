@@ -1,0 +1,159 @@
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 50;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: var(--pad-header-y) var(--pad-header-x);
+  opacity: 0;
+  pointer-events: none;
+  transition: background 0.25s ease;
+}
+
+/* M3: header rises in; clickable once revealed */
+.revealed {
+  animation: header-rise 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.15s forwards;
+  pointer-events: auto;
+}
+
+@keyframes header-rise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, calc(18 * var(--u)), 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ─── Wordmark ─────────────────────────────────────────────────────────── */
+
+.wordmarkLink {
+  display: flex;
+  align-items: baseline;
+  color: var(--white);
+}
+
+.wordmarkSans {
+  font-size: var(--fs-wordmark-sans);
+  letter-spacing: -0.03em;
+  font-weight: 400;
+}
+
+.wordmarkSerif {
+  font-family: "Instrument Serif", Georgia, serif;
+  font-style: italic;
+  font-stretch: normal;
+  font-size: var(--fs-wordmark-serif);
+  letter-spacing: -0.02em;
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  gap: calc(12 * var(--u));
+}
+
+/* ─── Link pill ─────────────────────────────────────────────────────────── */
+
+.pill {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: calc(4 * var(--u));
+  padding: calc(4 * var(--u));
+  border: 1px solid var(--glass-edge);
+  border-radius: 99px;
+  background: var(--pill-fill);
+  overflow: hidden;
+  isolation: isolate;
+  transition: background 0.25s ease;
+}
+
+.pillGlass {
+  position: absolute;
+  z-index: 0;
+  opacity: 0.92;
+  max-width: none;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+}
+
+/* solid surface: the pill stops showing the cave and becomes a dark blur */
+.header[data-surface="solid"] .pill {
+  background: rgba(6, 17, 32, 0.55);
+  backdrop-filter: blur(16px);
+}
+
+.header[data-surface="solid"] .pillGlass {
+  display: none;
+}
+
+.link {
+  position: relative;
+  z-index: 1;
+  font-size: var(--fs-nav);
+  line-height: var(--lh-nav);
+  padding: calc(6 * var(--u)) calc(16 * var(--u));
+  border-radius: 99px;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.link.active {
+  background: var(--white);
+  color: var(--black);
+}
+
+/* ─── "Let's talk" + round button ───────────────────────────────────────── */
+
+.menuPair {
+  display: flex;
+}
+
+.talkBtn {
+  display: flex;
+  align-items: center;
+  height: var(--ctrl-h);
+  padding: 0 calc(20 * var(--u));
+  border-radius: 99px;
+  background: var(--white);
+  color: var(--black);
+  font-size: var(--fs-menu);
+  line-height: var(--lh-menu);
+}
+
+.roundBtn {
+  width: var(--ctrl-h);
+  height: var(--ctrl-h);
+  border-radius: 99px;
+  background: var(--white);
+  display: grid;
+  place-items: center;
+}
+
+.menuIcon {
+  width: var(--icon-menu);
+  height: var(--icon-menu);
+}
+
+/* ─── Phone layout ──────────────────────────────────────────────────────── */
+
+@media (max-width: 1023px) {
+  .pill,
+  .talkBtn {
+    display: none;
+  }
+}
+
+/* ─── Reduced motion ────────────────────────────────────────────────────── */
+
+@media (prefers-reduced-motion: reduce) {
+  .revealed {
+    animation-duration: 0.01ms;
+    animation-delay: 0s;
+  }
+}

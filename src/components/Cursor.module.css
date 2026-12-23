@@ -1,0 +1,76 @@
+.root {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 1px;
+  height: 1px;
+  z-index: 100;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+  display: none;
+}
+
+/* only for fine pointers */
+@media (pointer: fine) {
+  .root {
+    display: block;
+  }
+}
+
+.root.on {
+  opacity: 1;
+}
+
+/* children are centred on the root's single point */
+.ring {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: var(--cursor-ring);
+  height: var(--cursor-ring);
+  transform: translate(-50%, -50%);
+  border: 1px solid var(--white);
+  background: var(--orbit-fill);
+  backdrop-filter: blur(3px);
+  border-radius: 50%;
+  transition:
+    transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    background 0.3s ease;
+}
+
+.ring.hover {
+  transform: translate(-50%, -50%) scale(1.16);
+  background: var(--orbit-fill-hover);
+}
+
+.dot {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: var(--cursor-dot);
+  height: var(--cursor-dot);
+  transform: translate(-50%, -50%);
+  background: var(--white);
+  border-radius: 50%;
+  box-shadow: var(--dot-shadow);
+}
+
+.label {
+  position: absolute;
+  left: 0;
+  top: calc(26 * var(--u));
+  font-size: calc(16 * var(--u));
+  line-height: 1.2;
+  white-space: nowrap;
+  transform: translateX(-50%) translateY(calc(-4 * var(--u)));
+  opacity: 0;
+  transition:
+    opacity 0.2s ease,
+    transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.label.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}

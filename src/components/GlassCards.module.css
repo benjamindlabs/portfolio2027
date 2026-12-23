@@ -1,0 +1,73 @@
+.root {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  visibility: hidden;
+  /* will-change removed — applied by JS only while the element is animating */
+}
+
+.card {
+  position: absolute;
+  width: var(--card-w);
+  border: 1px solid var(--glass-edge);
+  border-radius: var(--card-r);
+  background: var(--card-fill);
+  box-shadow: var(--card-shadow);
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.cardA {
+  left: var(--copy-left);
+  top: 22%;
+}
+
+.cardB {
+  right: var(--copy-right);
+  top: 49%;
+}
+
+.glassCanvas {
+  position: absolute;
+  z-index: 0;
+  max-width: none;
+  pointer-events: none;
+}
+
+/* the tint sits over the blurred copy */
+.card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: var(--card-tint);
+}
+
+.textBox {
+  position: relative;
+  z-index: 2;
+  padding: var(--card-pad-t) var(--card-pad-x) var(--card-pad-b);
+}
+
+.title {
+  font-size: var(--fs-card-title);
+  line-height: var(--lh-card-title);
+  margin-bottom: calc(10 * var(--u));
+}
+
+.text {
+  font-size: var(--fs-card-text);
+  line-height: var(--lh-card-text);
+}
+
+@media (max-width: 1023px) {
+  .cardA {
+    left: var(--copy-left);
+    top: 16%;
+  }
+
+  .cardB {
+    right: var(--copy-right);
+    top: 39%;
+  }
+}

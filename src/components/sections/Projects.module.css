@@ -1,0 +1,433 @@
+.section {
+  min-height: 100svh;
+}
+
+/* ─── Top bar ───────────────────────────────────────────────────────────── */
+
+.topBar {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: calc(24 * var(--u));
+  margin-bottom: calc(48 * var(--u));
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  gap: calc(24 * var(--u));
+}
+
+.counter {
+  display: flex;
+  align-items: baseline;
+  color: var(--white);
+}
+
+.counterNum {
+  --lh: var(--lh-counter-slider);
+  font-size: var(--fs-counter-slider);
+  letter-spacing: -0.03em;
+  display: inline-block;
+}
+
+.counterTotal {
+  font-size: var(--fs-label);
+  line-height: var(--lh-label);
+  color: var(--ink-faint);
+  margin-left: calc(8 * var(--u));
+}
+
+.arrows {
+  display: flex;
+  gap: calc(12 * var(--u));
+}
+
+.arrow {
+  width: var(--arrow-size);
+  height: var(--arrow-size);
+  border-radius: 50%;
+  border: 1px solid var(--glass-edge);
+  background: var(--chip-fill);
+  color: var(--white);
+  display: grid;
+  place-items: center;
+  transition: opacity 0.2s ease, background 0.2s ease;
+}
+
+.arrow:disabled {
+  opacity: 0.35;
+}
+
+.chevron {
+  width: 40%;
+  height: 40%;
+}
+
+/* ─── The slider viewport ───────────────────────────────────────────────── */
+
+.viewport {
+  position: relative;
+  height: calc(440 * var(--u));
+  outline: none;
+}
+
+.viewport:focus-visible {
+  outline: 1px solid var(--ice);
+  outline-offset: 8px;
+}
+
+/* ─── Backdrop (cave frames) ────────────────────────────────────────────── */
+
+.backdrop {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.backdropParallax {
+  position: absolute;
+  inset: 0;
+  will-change: transform;
+}
+
+.backdropImg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.08);
+  opacity: 0;
+  transition: opacity 0.9s linear;
+}
+
+.backdropOn {
+  opacity: 1;
+}
+
+.backdropShade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(2, 6, 11, 0.85),
+    rgba(2, 6, 11, 0.35) 40%,
+    rgba(2, 6, 11, 0.35) 60%,
+    rgba(2, 6, 11, 0.9)
+  );
+}
+
+/* ─── Track + slides ────────────────────────────────────────────────────── */
+
+.track {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  display: flex;
+  gap: var(--slide-gap);
+  touch-action: pan-y;
+  will-change: transform;
+}
+
+.slide {
+  position: relative;
+  width: var(--slide-w);
+  flex: none;
+  /* only opacity and transform are animated by the rAF loop */
+  will-change: transform, opacity;
+}
+
+.card {
+  position: relative;
+  display: flex;
+  height: 100%;
+  border-radius: var(--card-r);
+  border: 1px solid var(--glass-edge);
+  background: var(--card-fill);
+  backdrop-filter: blur(24px);
+  box-shadow: var(--card-shadow);
+  overflow: hidden;
+  isolation: isolate;
+}
+
+/* the tint over the blurred glass */
+.card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: var(--card-tint);
+  pointer-events: none;
+}
+
+.media {
+  width: calc(340 * var(--u));
+  flex: none;
+  height: 100%;
+}
+
+.cardBody {
+  position: relative;
+  z-index: 2;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: calc(32 * var(--u));
+  min-width: 0;
+}
+
+.cardTop {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: calc(12 * var(--u));
+}
+
+.category {
+  font-size: var(--fs-label);
+  line-height: var(--lh-label);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--white);
+}
+
+.statusChip {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(8 * var(--u));
+  padding: calc(6 * var(--u)) calc(14 * var(--u));
+  border-radius: 99px;
+  border: 1px solid var(--glass-edge);
+  background: var(--chip-fill);
+  font-size: var(--fs-label);
+  line-height: var(--lh-label);
+  color: var(--ink-dim);
+  white-space: nowrap;
+}
+
+.statusDot {
+  width: calc(7 * var(--u));
+  height: calc(7 * var(--u));
+  border-radius: 50%;
+  background: var(--ice);
+  box-shadow: 0 0 calc(8 * var(--u)) var(--ice-glow);
+}
+
+.period {
+  display: block;
+  margin-top: calc(12 * var(--u));
+  font-size: var(--fs-label);
+  line-height: var(--lh-label);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ink-faint);
+}
+
+.title {
+  margin-top: calc(8 * var(--u));
+  font-size: var(--fs-ptitle);
+  line-height: var(--lh-ptitle);
+  letter-spacing: -0.02em;
+  color: var(--white);
+  font-weight: 400;
+}
+
+.summary {
+  margin-top: calc(16 * var(--u));
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  color: var(--ink-dim);
+  display: -webkit-box;
+  -webkit-line-clamp: 6;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(8 * var(--u));
+  margin-top: auto;
+  padding-top: calc(20 * var(--u));
+}
+
+.chip {
+  padding: calc(6 * var(--u)) calc(12 * var(--u));
+  border-radius: 99px;
+  background: var(--chip-fill);
+  border: 1px solid var(--glass-edge);
+  font-size: var(--fs-chip);
+  line-height: var(--lh-chip);
+  color: var(--ink-dim);
+}
+
+.cardLinks {
+  display: flex;
+  gap: calc(12 * var(--u));
+  margin-top: calc(20 * var(--u));
+  /* ensure links are always clickable above the drag layer */
+  position: relative;
+  z-index: 10;
+  pointer-events: auto;
+}
+
+.btnIce,
+.btnGlass {
+  position: relative;
+  pointer-events: auto;
+}
+
+.btnIce {
+  display: flex;
+  align-items: center;
+  padding: calc(12 * var(--u)) calc(24 * var(--u));
+  border-radius: 99px;
+  background: var(--ice);
+  color: var(--white);
+  font-size: var(--fs-chip);
+  line-height: var(--lh-chip);
+}
+
+.btnGlass {
+  display: flex;
+  align-items: center;
+  padding: calc(12 * var(--u)) calc(24 * var(--u));
+  border-radius: 99px;
+  border: 1px solid var(--glass-edge);
+  background: var(--pill-fill);
+  color: var(--white);
+  font-size: var(--fs-chip);
+  line-height: var(--lh-chip);
+}
+
+/* overlay button on inactive slides: a click moves the slider to it */
+.showBtn {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  background: transparent;
+  border: 0;
+}
+
+.showBtn:focus-visible {
+  outline: 1px solid var(--ice);
+}
+
+/* ─── Progress line ────────────────────────────────────────────────────── */
+
+.progressTrack {
+  position: relative;
+  height: calc(2 * var(--u));
+  margin-top: calc(24 * var(--u));
+  background: rgba(255, 255, 255, 0.12);
+  overflow: hidden;
+}
+
+.progressBar {
+  height: 100%;
+  background: var(--ice);
+  box-shadow: 0 0 calc(10 * var(--u)) var(--ice-glow);
+  will-change: transform;
+}
+
+/* the unit probe */
+.probe {
+  position: absolute;
+  width: calc(100 * var(--u));
+  height: 0;
+  visibility: hidden;
+}
+
+/* ─── Rolling counter ───────────────────────────────────────────────────── */
+
+.roll {
+  position: relative;
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+}
+
+.rollIn,
+.rollOut {
+  display: inline-block;
+}
+
+.rollIn {
+  animation: roll-in 0.4s var(--ease-out);
+}
+
+.rollOut {
+  position: absolute;
+  inset: 0;
+  animation: roll-out 0.4s var(--ease-out);
+}
+
+@keyframes roll-in {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+@keyframes roll-out {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(-100%);
+  }
+}
+
+/* ─── Phone layout ──────────────────────────────────────────────────────── */
+
+@media (max-width: 1023px) {
+  .topBar {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .viewport {
+    height: calc(560 * var(--u));
+  }
+
+  .card {
+    flex-direction: column;
+  }
+
+  .media {
+    width: 100%;
+    height: calc(200 * var(--u));
+    flex: none;
+  }
+
+  .cardBody {
+    padding: calc(20 * var(--u));
+  }
+
+  .summary {
+    -webkit-line-clamp: 8;
+  }
+
+  .chips {
+    padding-top: calc(14 * var(--u));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .backdropImg,
+  .backdropOn {
+    transition-duration: 0.01ms;
+  }
+
+  .rollIn,
+  .rollOut {
+    animation-duration: 0.01ms;
+  }
+}

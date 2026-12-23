@@ -1,0 +1,187 @@
+/* ─── Section shell ──────────────────────────────────────────────────────── */
+
+.section {
+  position: relative;
+  overflow: hidden;
+}
+
+/* ─── Cave backdrop ──────────────────────────────────────────────────────── */
+
+.backdrop {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.backdropImg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  opacity: 0;
+  transform: scale(1);
+  transition:
+    opacity 0.9s linear,
+    transform 4s ease-out;
+}
+
+.backdropOn {
+  opacity: 1;
+  transform: scale(1.08);
+}
+
+/* dark gradient overlay — heavier at top/bottom, lighter in the middle
+   so the timeline entries always read clearly against the cave */
+.backdropShade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(2, 6, 11, 0.78) 0%,
+    rgba(2, 6, 11, 0.52) 25%,
+    rgba(2, 6, 11, 0.52) 75%,
+    rgba(2, 6, 11, 0.78) 100%
+  );
+}
+
+/* ─── Content sits above the backdrop ───────────────────────────────────── */
+
+.content {
+  position: relative;
+  z-index: 1;
+}
+
+/* ─── Timeline ───────────────────────────────────────────────────────────── */
+
+.timeline {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: calc(56 * var(--u));
+  padding-top: calc(8 * var(--u));
+}
+
+/* the vertical line */
+.timeline::before {
+  content: "";
+  position: absolute;
+  left: calc(200 * var(--u));
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: rgba(255, 255, 255, 0.25);
+}
+
+.entry {
+  position: relative;
+  display: grid;
+  grid-template-columns: calc(200 * var(--u)) 1fr;
+  align-items: start;
+}
+
+.period {
+  --lh: calc(18 * var(--u));
+  font-size: var(--fs-xp-period);
+  color: var(--white);
+  text-align: right;
+  padding-right: calc(28 * var(--u));
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.8);
+}
+
+/* the ice dot on the line */
+.dot {
+  position: absolute;
+  left: calc(200 * var(--u));
+  top: calc(6 * var(--u));
+  width: calc(10 * var(--u));
+  height: calc(10 * var(--u));
+  border-radius: 50%;
+  background: var(--ice);
+  box-shadow: 0 0 calc(12 * var(--u)) var(--ice-glow);
+  transform: translateX(-50%) scale(0);
+}
+
+.entryWrap:global(.in) .dot {
+  animation: dot-pop 0.45s var(--ease-out) forwards;
+}
+
+@keyframes dot-pop {
+  0%   { transform: translateX(-50%) scale(0); }
+  70%  { transform: translateX(-50%) scale(1.25); }
+  100% { transform: translateX(-50%) scale(1); }
+}
+
+.entryContent {
+  padding-left: calc(48 * var(--u));
+}
+
+.title {
+  font-size: var(--fs-xp-title);
+  line-height: var(--lh-xp-title);
+  font-weight: 400;
+  color: var(--white);
+  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.7);
+}
+
+.place {
+  display: block;
+  margin-top: calc(4 * var(--u));
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  color: var(--ink-dim);
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.6);
+}
+
+.note {
+  margin-top: calc(10 * var(--u));
+  max-width: calc(640 * var(--u));
+  font-size: var(--fs-xp-note);
+  line-height: var(--lh-xp-note);
+  color: var(--ink-dim);
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.6);
+}
+
+/* ─── Phone ──────────────────────────────────────────────────────────────── */
+
+@media (max-width: 1023px) {
+  .timeline::before {
+    left: calc(12 * var(--u));
+  }
+
+  .entry {
+    grid-template-columns: 1fr;
+  }
+
+  .period {
+    text-align: left;
+    padding: 0 0 0 calc(48 * var(--u));
+  }
+
+  .dot {
+    left: calc(12 * var(--u));
+  }
+
+  .entryContent {
+    padding-left: calc(48 * var(--u));
+  }
+}
+
+/* ─── Reduced motion — no crossfade, static first frame ─────────────────── */
+
+@media (prefers-reduced-motion: reduce) {
+  .backdropImg {
+    transition: none;
+    transform: none !important;
+  }
+
+  .dot {
+    transform: translateX(-50%) scale(1);
+  }
+
+  .entryWrap:global(.in) .dot {
+    animation: none;
+  }
+}

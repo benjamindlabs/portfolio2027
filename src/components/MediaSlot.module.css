@@ -1,0 +1,70 @@
+.slot {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  height: 100%;
+  background: #061120;
+  container-type: inline-size;
+}
+
+.img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ─── Generated placeholder ─────────────────────────────────────────────── */
+
+.placeholder {
+  background:
+    radial-gradient(120% 90% at 20% 0%, var(--ice-glow), transparent 60%),
+    linear-gradient(135deg, #0b2a4a, #061120);
+  display: grid;
+  place-items: center;
+}
+
+/* faint diagonal line pattern at 6% white */
+.placeholder::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: repeating-linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.06) 0 1px,
+    transparent 1px 12px
+  );
+  pointer-events: none;
+}
+
+.monogram {
+  position: relative;
+  font-family: "Instrument Serif", Georgia, serif;
+  font-style: italic;
+  font-stretch: normal;
+  font-size: clamp(20px, 22cqw, 200px);
+  color: rgba(255, 255, 255, 0.9);
+  line-height: 1;
+}
+
+.caption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: calc(12 * var(--u));
+  text-align: center;
+  font-size: var(--fs-label);
+  line-height: var(--lh-label);
+  color: var(--ink-faint);
+}
+
+/* the portrait placeholder is a 4:5 glass tile with the IB monogram */
+.portrait {
+  border: 1px solid var(--glass-edge);
+  border-radius: var(--card-r);
+  box-shadow: var(--card-shadow);
+}
+
+.portrait .monogram {
+  font-size: clamp(24px, 18cqw, 180px);
+}

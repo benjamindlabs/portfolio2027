@@ -1,0 +1,44 @@
+/* Scroll-in reveal: opacity + translateY only (both compositor-eligible).
+   filter: blur was removed — it forces CPU paint and is not GPU-composited. */
+
+.reveal {
+  opacity: 0;
+  transform: translate3d(0, calc(24 * var(--u)), 0);
+}
+
+.reveal:global(.in) {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 0.9s var(--ease-out),
+    transform 0.9s var(--ease-out);
+}
+
+/* children staggered 0.08s */
+.reveal > * {
+  opacity: 0;
+  transform: translate3d(0, calc(24 * var(--u)), 0);
+  transition:
+    opacity 0.9s var(--ease-out),
+    transform 0.9s var(--ease-out);
+}
+
+.reveal:global(.in) > * {
+  opacity: 1;
+  transform: none;
+}
+
+.reveal:global(.in) > *:nth-child(1) { transition-delay: 0ms; }
+.reveal:global(.in) > *:nth-child(2) { transition-delay: 80ms; }
+.reveal:global(.in) > *:nth-child(3) { transition-delay: 160ms; }
+.reveal:global(.in) > *:nth-child(4) { transition-delay: 240ms; }
+.reveal:global(.in) > *:nth-child(5) { transition-delay: 320ms; }
+.reveal:global(.in) > *:nth-child(6) { transition-delay: 400ms; }
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal,
+  .reveal > * {
+    transform: none;
+    transition-duration: 0.01ms;
+  }
+}

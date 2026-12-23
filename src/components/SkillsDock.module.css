@@ -1,0 +1,145 @@
+/* ─── Root ──────────────────────────────────────────────────────────────── */
+
+.root {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: calc(28 * var(--u));
+  will-change: opacity, transform;
+  /* pointer-events: none — decorative; the real skills list is below */
+  pointer-events: none;
+  overflow: hidden; /* clips the full-bleed rows to the stage width */
+}
+
+/* ─── Label ─────────────────────────────────────────────────────────────── */
+
+.label {
+  font-size: var(--fs-label);           /* 14u desktop / 13u phone */
+  line-height: var(--lh-label);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: rgba(255, 255, 255, 0.8);
+  padding-left: calc(28 * var(--u));    /* matches the page margin */
+  margin-bottom: calc(16 * var(--u));
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.8);
+}
+
+@media (max-width: 1023px) {
+  .root {
+    bottom: calc(22 * var(--u));
+  }
+
+  .label {
+    padding-left: calc(18 * var(--u));
+  }
+}
+
+/* ─── Row container ─────────────────────────────────────────────────────── */
+
+.rows {
+  display: flex;
+  flex-direction: column;
+  gap: calc(14 * var(--u));
+}
+
+/* ─── Individual row ────────────────────────────────────────────────────── */
+
+.row {
+  display: flex;
+  width: max-content;
+  gap: calc(14 * var(--u));
+  will-change: transform;
+  /* edge fades so pills run off screen naturally */
+  mask-image: linear-gradient(
+    90deg,
+    transparent,
+    #000 10%,
+    #000 90%,
+    transparent
+  );
+  -webkit-mask-image: linear-gradient(
+    90deg,
+    transparent,
+    #000 10%,
+    #000 90%,
+    transparent
+  );
+}
+
+.rowLeft {
+  animation: marquee-left linear infinite;
+}
+
+.rowRight {
+  animation: marquee-right linear infinite;
+}
+
+@keyframes marquee-left {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+@keyframes marquee-right {
+  from { transform: translateX(-50%); }
+  to   { transform: translateX(0); }
+}
+
+/* Pause animations while the dock is hidden (toggled by App scroll loop) */
+.root[data-visible="false"] .rowLeft,
+.root[data-visible="false"] .rowRight {
+  animation-play-state: paused;
+}
+
+/* ─── Pill ──────────────────────────────────────────────────────────────── */
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(10 * var(--u));
+  padding: calc(12 * var(--u)) calc(24 * var(--u));
+  border-radius: 99px;
+  /* solid fill — no backdrop-filter over WebGL canvas (too costly) */
+  background: rgba(6, 17, 32, 0.6);
+  border: 1px solid var(--glass-edge);
+  font-size: calc(20 * var(--u));
+  line-height: calc(24 * var(--u));
+  color: var(--white);
+  white-space: nowrap;
+  font-family: "Instrument Sans", system-ui, sans-serif;
+  font-stretch: 91%;
+  font-weight: 400;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.6);
+}
+
+@media (max-width: 1023px) {
+  .pill {
+    font-size: calc(16 * var(--u));
+    line-height: calc(20 * var(--u));
+    padding: calc(10 * var(--u)) calc(20 * var(--u));
+  }
+}
+
+/* ─── Ice dot separator ─────────────────────────────────────────────────── */
+
+.pillDot {
+  width: calc(6 * var(--u));
+  height: calc(6 * var(--u));
+  border-radius: 50%;
+  background: #61a6f6;
+  box-shadow: 0 0 calc(6 * var(--u)) var(--ice-glow);
+  flex-shrink: 0;
+}
+
+/* ─── Reduced motion ────────────────────────────────────────────────────── */
+
+@media (prefers-reduced-motion: reduce) {
+  /* Stop the loop; let the rows display statically and clip at the stage edges. */
+  .rowLeft,
+  .rowRight {
+    animation: none;
+    /* Static rows don't need their own width — allow wrapping isn't right for
+       inline-flex, so we let them overflow and get clipped by the root's
+       overflow: hidden. */
+    flex-wrap: nowrap;
+  }
+}

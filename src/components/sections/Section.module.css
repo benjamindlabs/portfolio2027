@@ -1,0 +1,27 @@
+/* Shared section shell, imported by every portfolio section. */
+
+.section {
+  position: relative;
+  padding: var(--section-pad-y) var(--section-pad-x);
+  scroll-margin-top: calc(96 * var(--u));
+  overflow-x: clip;
+}
+
+.inner {
+  max-width: var(--section-max-w);
+  margin: 0 auto;
+}
+
+/* alternating backgrounds */
+.night {
+  background: var(--night);
+}
+
+.stage {
+  background: var(--stage);
+}
+
+/* 1px hairline between sections */
+.hairlineTop {
+  border-top: 1px solid var(--hairline);
+}

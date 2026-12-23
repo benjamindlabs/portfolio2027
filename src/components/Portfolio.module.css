@@ -1,0 +1,12 @@
+.root {
+  position: relative;
+  z-index: 1;
+  background: var(--night);
+}
+
+/* 120u gradient from the stage colour to night */
+.fade {
+  height: calc(120 * var(--u));
+  background: linear-gradient(180deg, var(--stage), var(--night));
+  pointer-events: none;
+}

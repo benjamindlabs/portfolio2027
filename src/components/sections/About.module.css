@@ -1,0 +1,135 @@
+/* ─── Section: cave background ──────────────────────────────────────────── */
+
+.section {
+  /* use the final cave frame (the ice mark in the arch) as the background */
+  background-image:
+    linear-gradient(
+      to bottom,
+      rgba(2, 6, 11, 0.82) 0%,
+      rgba(2, 6, 11, 0.55) 30%,
+      rgba(2, 6, 11, 0.55) 70%,
+      rgba(2, 6, 11, 0.82) 100%
+    ),
+    url("https://assets.uberdesigner.ai/alpha-project/cave-119.jpg");
+  background-size: cover;
+  background-position: center center;
+  background-repeat: no-repeat;
+  background-color: var(--stage);
+}
+
+/* ─── Layout grid ────────────────────────────────────────────────────────── */
+
+.grid {
+  display: grid;
+  grid-template-columns: 5fr 7fr;
+  gap: calc(64 * var(--u));
+  align-items: start;
+}
+
+/* ─── Portrait ─────────────────────────────────────────────────────────── */
+
+.portraitWrap {
+  position: relative;
+}
+
+.caption {
+  position: absolute;
+  left: calc(20 * var(--u));
+  bottom: calc(-14 * var(--u));
+  padding: calc(8 * var(--u)) calc(16 * var(--u));
+  border-radius: 99px;
+  border: 1px solid var(--glass-edge);
+  background: var(--pill-fill);
+  backdrop-filter: blur(16px);
+  font-size: var(--fs-label);
+  line-height: var(--lh-label);
+  color: var(--white);
+}
+
+/* ─── Copy ──────────────────────────────────────────────────────────────── */
+
+.copy {
+  display: flex;
+  flex-direction: column;
+}
+
+.paragraph {
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  color: var(--ink-dim);
+}
+
+.paragraph + .paragraph {
+  margin-top: calc(20 * var(--u));
+}
+
+/* ─── Fact tiles ────────────────────────────────────────────────────────── */
+
+.facts {
+  margin-top: calc(40 * var(--u));
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: calc(16 * var(--u));
+}
+
+.tile {
+  border-radius: calc(20 * var(--u));
+  border: 1px solid var(--glass-edge);
+  background: var(--card-fill);
+  padding: calc(20 * var(--u));
+  display: flex;
+  flex-direction: column;
+  gap: calc(4 * var(--u));
+}
+
+.tileValue {
+  --lh: calc(32 * var(--u));
+  font-size: var(--fs-fact);
+  color: var(--white);
+}
+
+.tileLabel {
+  font-size: var(--fs-fact-label);
+  line-height: var(--lh-label);
+  color: var(--ink-faint);
+}
+
+/* ─── Buttons ───────────────────────────────────────────────────────────── */
+
+.buttons {
+  display: flex;
+  gap: calc(12 * var(--u));
+  margin-top: calc(32 * var(--u));
+}
+
+.btnIce {
+  display: flex;
+  align-items: center;
+  padding: var(--btn-pad-y) var(--btn-pad-x);
+  border-radius: 99px;
+  background: var(--ice);
+  color: var(--white);
+  font-size: var(--fs-para);
+  line-height: var(--lh-para);
+}
+
+.btnGlass {
+  display: flex;
+  align-items: center;
+  padding: var(--btn-pad-y) var(--btn-pad-x);
+  border-radius: 99px;
+  border: 1px solid var(--glass-edge);
+  background: var(--pill-fill);
+  color: var(--white);
+  font-size: var(--fs-para);
+  line-height: var(--lh-para);
+}
+
+/* ─── Phone ─────────────────────────────────────────────────────────────── */
+
+@media (max-width: 1023px) {
+  .grid {
+    grid-template-columns: 1fr;
+    gap: calc(48 * var(--u));
+  }
+}

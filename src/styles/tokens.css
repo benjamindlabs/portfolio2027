@@ -1,0 +1,237 @@
+/* ────────────────────────────────────────────────────────────────────────────
+   Design tokens. Everything visual that is a number lives here.
+   Desktop (≥1024px): designed at 1440 × 900 — 1 design px = --u.
+   Phone  (<1024px):  designed at 415 wide   — 1 design px = --u (swapped).
+   ──────────────────────────────────────────────────────────────────────────── */
+
+:root {
+  /* colors */
+  --night: #02060b;
+  --stage: #061120;
+  --white: #ffffff;
+  --black: #000000;
+  --ice: #61a6f6;
+  --frost: #609aca;
+  --track: rgba(31, 72, 91, 0.22);
+  --pill-fill: rgba(255, 255, 255, 0.12);
+  --card-fill: rgba(255, 255, 255, 0.05);
+  --card-tint: rgba(255, 255, 255, 0.16);
+  --glass-edge: rgba(255, 255, 255, 0.25);
+  --orbit-fill: rgba(255, 255, 255, 0.4);
+  --orbit-fill-hover: rgba(255, 255, 255, 0.5);
+
+  /* the design unit */
+  --u: min(calc(100vw / 1440), calc(100svh / 760));
+
+  /* scene */
+  --scene-h: 380vh;
+
+  /* typography */
+  --fs-head1: calc(80 * var(--u));
+  --fs-head2: calc(92 * var(--u));
+  --lh-head: calc(72 * var(--u));
+  --fs-counter: calc(92 * var(--u));
+  --lh-counter: calc(73.6 * var(--u));
+  --fs-para: calc(18 * var(--u));
+  --lh-para: calc(21.96 * var(--u));
+  --fs-menu: calc(18 * var(--u));
+  --lh-menu: calc(21 * var(--u));
+  --fs-nav: calc(16 * var(--u));
+  --lh-nav: calc(19 * var(--u));
+  --fs-card-title: calc(28 * var(--u));
+  --lh-card-title: calc(34 * var(--u));
+  --fs-card-text: calc(18 * var(--u));
+  --lh-card-text: calc(21.6 * var(--u));
+
+  /* layout */
+  --pad-header-y: calc(20 * var(--u));
+  --pad-header-x: calc(28 * var(--u));
+  --copy-left: calc(28 * var(--u));
+  --copy-right: calc(29 * var(--u));
+  --copy-bottom: calc(28 * var(--u));
+  --copy-bottom-last: calc(28 * var(--u));
+  --detail-w: calc(330 * var(--u));
+  --copy-col-1: minmax(0, calc(803 * var(--u)));
+  --copy-col-2: calc(330 * var(--u));
+
+  /* header controls */
+  --ctrl-h: calc(41 * var(--u));
+  --logo-w: calc(207.54 * var(--u));
+  --logo-h: calc(33 * var(--u));
+  --icon-menu: calc(12 * var(--u));
+
+  /* cards */
+  --card-w: calc(330 * var(--u));
+  --card-r: calc(28 * var(--u));
+  --card-pad-t: calc(24 * var(--u));
+  --card-pad-x: calc(24 * var(--u));
+  --card-pad-b: calc(40 * var(--u));
+  --card-shadow: 0 calc(16 * var(--u)) calc(50 * var(--u)) rgba(0, 20, 45, 0.12);
+
+  /* cursor */
+  --cursor-ring: calc(36 * var(--u));
+  --cursor-dot: calc(12 * var(--u));
+  --dot-shadow: 0 calc(1 * var(--u)) calc(8 * var(--u)) rgba(0, 0, 0, 0.16);
+
+  /* preloader */
+  --counter-shadow: 0 calc(2 * var(--u)) calc(24 * var(--u)) rgba(20, 59, 78, 0.45);
+
+  /* headline spacing */
+  --head-gap: calc(6.56 * var(--u));
+  --head-pad-b: calc(12.8 * var(--u));
+  --btn-gap: calc(28 * var(--u));
+  --btn-pad-y: calc(16 * var(--u));
+  --btn-pad-x: calc(28 * var(--u));
+}
+
+/* ─── Phone / tablet layout (width < 1024 px) ──────────────────────────────── */
+@media (max-width: 1023px) {
+  :root {
+    --u: min(calc(100vw / 415), calc(100svh / 760));
+
+    --fs-head1: calc(49.8 * var(--u));
+    --fs-head2: calc(57.27 * var(--u));
+    --lh-head: calc(44.82 * var(--u));
+    --fs-counter: calc(66.7 * var(--u));
+    --lh-counter: calc(53.36 * var(--u));
+    --fs-para: calc(16 * var(--u));
+    --lh-para: calc(19.52 * var(--u));
+    --fs-card-title: calc(24 * var(--u));
+    --lh-card-title: calc(29 * var(--u));
+    --fs-card-text: calc(16 * var(--u));
+    --lh-card-text: calc(19.2 * var(--u));
+
+    --pad-header-y: calc(16 * var(--u));
+    --pad-header-x: calc(18 * var(--u));
+    --copy-left: calc(18 * var(--u));
+    --copy-right: calc(18 * var(--u));
+    --copy-bottom: calc(22 * var(--u));
+    --copy-bottom-last: calc(18 * var(--u));
+    --copy-bottom-last: calc(18 * var(--u));
+
+    --logo-w: calc(167.37 * var(--u));
+    --logo-h: calc(26.61 * var(--u));
+
+    --card-pad-t: calc(20 * var(--u));
+    --card-pad-x: calc(20 * var(--u));
+    --card-pad-b: calc(28 * var(--u));
+
+    --head-gap: calc(6.35 * var(--u));
+    --head-pad-b: calc(7.97 * var(--u));
+  }
+}
+
+/* ────────────────────────────────────────────────────────────────────────────
+   Portfolio conversion additions
+   ──────────────────────────────────────────────────────────────────────────── */
+
+:root {
+  /* inks */
+  --ink-dim: rgba(255, 255, 255, 0.68);
+  --ink-faint: rgba(255, 255, 255, 0.45);
+
+  /* section rhythm */
+  --section-pad-y: calc(120 * var(--u));
+  --section-pad-x: calc(28 * var(--u));
+  --section-max-w: calc(1384 * var(--u));
+
+  /* surfaces */
+  --chip-fill: rgba(255, 255, 255, 0.08);
+  --ice-glow: rgba(97, 166, 246, 0.35);
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --hairline: rgba(255, 255, 255, 0.25);
+
+  /* typography (portfolio) */
+  --fs-sh1: calc(64 * var(--u));
+  --fs-sh2: calc(72 * var(--u));
+  --lh-sh: calc(57.6 * var(--u));
+  --fs-ptitle: calc(32 * var(--u));
+  --lh-ptitle: calc(36 * var(--u));
+  --fs-body: calc(18 * var(--u));
+  --lh-body: calc(26 * var(--u));
+  --fs-label: calc(14 * var(--u));
+  --lh-label: calc(18 * var(--u));
+  --fs-counter-slider: calc(56 * var(--u));
+  --lh-counter-slider: calc(44.8 * var(--u));
+  --fs-chip: calc(14 * var(--u));
+  --lh-chip: calc(18 * var(--u));
+
+  /* wordmark */
+  --fs-wordmark-sans: calc(28 * var(--u));
+  --fs-wordmark-serif: calc(32 * var(--u));
+
+  /* fact tiles */
+  --fs-fact: calc(40 * var(--u));
+  --fs-fact-label: var(--fs-label);
+
+  /* marquee */
+  --fs-marquee: calc(24 * var(--u));
+  --lh-marquee: calc(28 * var(--u));
+
+  /* experience */
+  --fs-xp-period: calc(22 * var(--u));
+  --fs-xp-title: calc(28 * var(--u));
+  --lh-xp-title: calc(34 * var(--u));
+  --fs-xp-note: calc(16 * var(--u));
+  --lh-xp-note: calc(24 * var(--u));
+
+  /* contact */
+  --fs-contact-value: calc(22 * var(--u));
+  --lh-contact-value: calc(28 * var(--u));
+
+  /* menu overlay */
+  --fs-menu-link: calc(64 * var(--u));
+  --fs-menu-num: calc(45 * var(--u));
+
+  /* slider */
+  --slide-w: calc(760 * var(--u));
+  --slide-h: calc(440 * var(--u));
+  --slide-gap: calc(40 * var(--u));
+  --arrow-size: calc(48 * var(--u));
+
+  /* inputs */
+  --input-h: calc(54 * var(--u));
+  --input-r: calc(16 * var(--u));
+}
+
+@media (max-width: 1023px) {
+  :root {
+    --section-pad-y: calc(80 * var(--u));
+    --section-pad-x: calc(18 * var(--u));
+
+    --fs-sh1: calc(40 * var(--u));
+    --fs-sh2: calc(45 * var(--u));
+    --lh-sh: calc(36 * var(--u));
+    --fs-ptitle: calc(26 * var(--u));
+    --lh-ptitle: calc(30 * var(--u));
+    --fs-body: calc(16 * var(--u));
+    --lh-body: calc(24 * var(--u));
+    --fs-label: calc(13 * var(--u));
+    --lh-label: calc(16 * var(--u));
+    --fs-counter-slider: calc(40 * var(--u));
+    --lh-counter-slider: calc(32 * var(--u));
+    --fs-chip: calc(13 * var(--u));
+    --lh-chip: calc(16 * var(--u));
+
+    --fs-wordmark-sans: calc(22 * var(--u));
+    --fs-wordmark-serif: calc(25 * var(--u));
+
+    --fs-fact: calc(32 * var(--u));
+    --fs-fact-label: calc(12 * var(--u));
+
+    --fs-marquee: calc(20 * var(--u));
+    --lh-marquee: calc(24 * var(--u));
+
+    --fs-xp-title: calc(22 * var(--u));
+    --lh-xp-title: calc(28 * var(--u));
+
+    --fs-contact-value: calc(18 * var(--u));
+    --lh-contact-value: calc(24 * var(--u));
+
+    --fs-menu-link: calc(40 * var(--u));
+    --fs-menu-num: calc(28 * var(--u));
+
+    --slide-w: calc(340 * var(--u));
+    --slide-gap: calc(20 * var(--u));
+  }
+}

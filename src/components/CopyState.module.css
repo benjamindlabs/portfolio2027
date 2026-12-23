@@ -1,0 +1,156 @@
+.section {
+  position: absolute;
+  left: var(--copy-left);
+  right: var(--copy-right);
+  bottom: var(--copy-bottom);
+  display: grid;
+  grid-template-columns: var(--copy-col-1) var(--copy-col-2);
+  justify-content: space-between;
+  align-items: end;
+  will-change: opacity, transform;
+}
+
+/* mid + final start hidden until the scroll loop takes over */
+.hidden {
+  opacity: 0;
+  visibility: hidden;
+}
+
+/* the last block sits slightly lower */
+.last {
+  bottom: var(--copy-bottom-last);
+}
+
+/* ─── Headline ───────────────────────────────────────────────────────────── */
+
+.headline {
+  display: flex;
+  flex-direction: column;
+  gap: var(--head-gap);
+  padding-bottom: var(--head-pad-b);
+}
+
+.line1 {
+  --lh: var(--lh-head);
+  font-size: var(--fs-head1);
+  letter-spacing: -0.035em;
+  white-space: nowrap;
+}
+
+.line2 {
+  --lh: var(--lh-head);
+  font-family: "Instrument Serif", Georgia, serif;
+  font-style: italic;
+  font-stretch: normal;
+  font-size: var(--fs-head2);
+  letter-spacing: -0.025em;
+  white-space: nowrap;
+}
+
+/* one word: scroll-driven --reveal */
+.word {
+  display: inline-block;
+  white-space: pre;
+  opacity: var(--reveal, 0);
+  transform: translate3d(0, calc((1 - var(--reveal, 0)) * 28 * var(--u)), 0);
+  filter: blur(calc((1 - var(--reveal, 0)) * 7px));
+  /* No CSS transition here — the rAF loop drives --reveal directly;
+     transition would be redundant and cause extra paint every frame. */
+}
+
+/* M3: the hero's words blur in, staggered */
+.intro .word {
+  animation: word-in 1.3s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation-delay: calc(0.8s + var(--i) * 0.11s);
+}
+
+@keyframes word-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, calc(28 * var(--u)), 0);
+    filter: blur(7px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: blur(0);
+  }
+}
+
+/* ─── Copy column ────────────────────────────────────────────────────────── */
+
+.detail {
+  width: var(--detail-w);
+  opacity: var(--detail, 0);
+  transform: translate3d(0, calc((1 - var(--detail, 0)) * 18 * var(--u)), 0);
+  filter: blur(calc((1 - var(--detail, 0)) * 5px));
+}
+
+.intro .detail {
+  animation: detail-in 0.8s cubic-bezier(0.22, 1, 0.36, 1) 1.65s forwards;
+}
+
+@keyframes detail-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, calc(18 * var(--u)), 0);
+    filter: blur(5px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: blur(0);
+  }
+}
+
+.paragraph {
+  font-size: var(--fs-para);
+  line-height: var(--lh-para);
+}
+
+.button {
+  display: flex;
+  width: fit-content;
+  margin-top: var(--btn-gap);
+  padding: var(--btn-pad-y) var(--btn-pad-x);
+  border-radius: 99px;
+  background: var(--ice);
+  color: var(--white);
+  font-size: var(--fs-para);
+  line-height: var(--lh-para);
+  pointer-events: auto;
+}
+
+/* ─── Phone layout ──────────────────────────────────────────────────────── */
+
+@media (max-width: 1023px) {
+  .section {
+    grid-template-columns: 1fr;
+    row-gap: calc(18 * var(--u));
+    align-items: start;
+  }
+
+  .line1,
+  .line2 {
+    white-space: normal;
+  }
+
+  .detail {
+    width: 100%;
+    max-width: calc(440 * var(--u));
+  }
+}
+
+/* ─── Reduced motion ────────────────────────────────────────────────────── */
+
+@media (prefers-reduced-motion: reduce) {
+  .word {
+    transition: none;
+  }
+
+  .intro .word,
+  .intro .detail {
+    animation-duration: 0.01ms;
+    animation-delay: 0s;
+  }
+}

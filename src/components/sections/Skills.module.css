@@ -1,0 +1,84 @@
+/* Skills section — card grid with glowing chips on hover. */
+
+/* ─── Grouped list ─────────────────────────────────────────────────────── */
+
+.groupsWrap {
+  margin-top: calc(56 * var(--u));
+}
+
+.groups {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: calc(20 * var(--u));
+}
+
+.group {
+  border-radius: calc(20 * var(--u));
+  border: 1px solid var(--glass-edge);
+  background: var(--card-fill);
+  padding: calc(24 * var(--u));
+}
+
+.groupName {
+  display: block;
+  font-size: var(--fs-label);
+  line-height: var(--lh-label);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ice);
+  margin-bottom: calc(16 * var(--u));
+}
+
+.groupChips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(8 * var(--u));
+}
+
+.chip {
+  padding: calc(6 * var(--u)) calc(12 * var(--u));
+  border-radius: 99px;
+  background: var(--chip-fill);
+  border: 1px solid var(--glass-edge);
+  font-size: var(--fs-chip);
+  line-height: var(--lh-chip);
+  color: var(--ink-dim);
+  transition:
+    transform 0.12s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.12s ease,
+    color 0.12s ease,
+    box-shadow 0.12s ease,
+    background 0.12s ease;
+  cursor: default;
+  position: relative;
+}
+
+@media (pointer: fine) {
+  .chip:hover {
+    transform: scale(1.14);
+    color: var(--white);
+    border-color: var(--glow, var(--ice));
+    background: rgba(255, 255, 255, 0.07);
+    box-shadow:
+      0 0 calc(12 * var(--u)) var(--glow, var(--ice)),
+      0 0 calc(28 * var(--u)) color-mix(in srgb, var(--glow, var(--ice)) 40%, transparent);
+  }
+}
+
+@media (max-width: 1100px) {
+  .groups {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 1023px) {
+  .groups {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chip {
+    transition: none;
+  }
+}
