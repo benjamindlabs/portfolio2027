@@ -39,7 +39,7 @@ export const SITE = {
   name: "Iboi Benjamin",
   fullName: "Iboi Oriaifo Benjamin",
   role: "Full-Stack Developer & AI Engineer",
-  location: "Benin City, Edo State, Nigeria",
+  location: "Nigeria",
   email: "benjamindlabs@gmail.com",
   phone: "+234 901 399 7660",
   phoneHref: "tel:+2349013997660",
@@ -364,12 +364,7 @@ export const EXPERIENCE: ExperienceEntry[] = [
     place: "Independent learning",
     note: "n8n, ManyChat, Runway ML, Midjourney, Cursor, v0.dev.",
   },
-  {
-    period: "2019 – 2022",
-    title: "Customer Service Representative",
-    place: "UAE",
-    note: "International customer service in high-volume environments, building cross-cultural communication and client-management skills.",
-  },
+  /* removed UAE entry */
 ];
 
 /* ─── About paragraphs ────────────────────────────────────────────────────── */

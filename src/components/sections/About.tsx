@@ -35,7 +35,7 @@ export default function About() {
                   ratio="4 / 5"
                   variant="portrait"
                 />
-                <div className={styles.caption}>Benin City, Nigeria</div>
+                <div className={styles.caption}>Nigeria</div>
               </div>
             </div>
 
