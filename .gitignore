@@ -1,0 +1,14 @@
+# Dependencies — never commit these; Vercel installs them fresh on Linux
+node_modules/
+
+# Production build output — Vercel builds this itself
+dist/
+
+# Local environment variables
+.env
+.env.local
+
+# Editor / OS artefacts
+.DS_Store
+Thumbs.db
+*.local
